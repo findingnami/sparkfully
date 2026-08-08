@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding — Spark Brand Media</title>
+<meta name="description" content="You're in. Let's get you set up — a few details so we can start producing your first project.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<!-- ===================== HEADER / NAV ===================== -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-logo">Spark Brand Media</a>
+
+    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <div class="nav-primary">
+      <ul class="nav-links">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <a href="onboarding.html" class="btn btn-primary">Get Started →</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HEADER ===================== -->
+  <section class="page-header container">
+    <div class="page-header-inner">
+      <h1>You're in. Let's get you set up.</h1>
+      <p>A few details so we can start producing your first project — this takes about 5 minutes.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ONBOARDING FORM ===================== -->
+  <section class="section container reveal" style="border-bottom: none;">
+
+    <!--
+      TODO (Zoho Form setup — pick ONE of the two approaches below):
+
+      APPROACH A — Native <form> POST (active by default in this file):
+        1. Build a form in your Zoho Forms dashboard with fields matching those below:
+           Agency name, Your name, Email, Website, Brand guidelines link,
+           Preferred file formats / naming conventions, What do you need first
+           (multi-select), NDA acknowledgment (checkbox), Signature (typed name),
+           Anything else (open text).
+        2. In Zoho Forms, grab the form's POST action URL and each field's
+           generated "name" attribute.
+        3. Replace ZOHO_FORM_ACTION_URL_HERE below with the real action URL.
+        4. Replace every name="zoho_..." attribute on the inputs below with the
+           actual field names Zoho generates (they're usually auto-generated,
+           e.g. "SingleLine", "Email", "MultipleChoice1", etc.).
+
+      APPROACH B — Embedded Zoho Form iframe (simpler, less custom styling):
+        Delete/comment out the <form id="onboarding-form"> block below and
+        uncomment the <iframe> placeholder beneath it instead. Paste the embed
+        code Zoho Forms gives you (Share > Embed on Website > Iframe).
+        Note: this loses the custom styling and client-side validation below,
+        and Zoho's own iframe form will handle validation instead.
+
+      Recommendation: start with Approach A if you want the form to match the
+      rest of the site visually. Switch to Approach B only if you'd rather not
+      maintain field-name mapping between this file and your Zoho dashboard.
+    -->
+
+    <form id="onboarding-form" class="onboarding-form" action="ZOHO_FORM_ACTION_URL_HERE" method="POST" novalidate>
+
+      <div class="form-field">
+        <label for="agency-name">Agency name</label>
+        <input type="text" id="agency-name" name="zoho_agency_name" required data-required>
+        <span class="field-error">Please enter your agency name.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="contact-name">Your name</label>
+        <input type="text" id="contact-name" name="zoho_contact_name" required data-required>
+        <span class="field-error">Please enter your name.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="zoho_email" required data-required>
+        <span class="field-error">Please enter a valid email address.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="website">Website <span class="optional">(optional)</span></label>
+        <input type="url" id="website" name="zoho_website" placeholder="https://">
+      </div>
+
+      <div class="form-field">
+        <label for="brand-guidelines">Brand guidelines link <span class="optional">(optional)</span></label>
+        <input type="url" id="brand-guidelines" name="zoho_brand_guidelines_link" placeholder="Link to a Drive/Dropbox folder or doc">
+        <span class="form-hint">Prefer to upload a file instead? Once this form is connected to Zoho, swap this field for a Zoho file-upload field.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="file-preferences">Preferred file formats / naming conventions <span class="optional">(optional)</span></label>
+        <textarea id="file-preferences" name="zoho_file_preferences" placeholder="e.g. PSD + PNG, files named [SKU]_[type]_[version]"></textarea>
+      </div>
+
+      <div class="form-field" data-multiselect-group-wrap>
+        <label id="needs-label">What do you need first?</label>
+        <div class="multiselect-grid" data-multiselect-group aria-labelledby="needs-label">
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Listing Images">
+            Listing Images
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="A+ Content">
+            A+ Content
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Brand Story">
+            Brand Story
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Storefront">
+            Storefront
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Video">
+            Video
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Copywriting">
+            Copywriting
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Social Creatives">
+            Social Creatives
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="zoho_needs_first" value="Not sure yet">
+            Not sure yet
+          </label>
+        </div>
+        <span class="field-error">Please select at least one option.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="signature">Type your full name as e-signature</label>
+        <input type="text" id="signature" name="zoho_signature" required data-required>
+        <span class="form-hint">By typing your name, you acknowledge and agree to the NDA terms. Prefer to sign separately? Paste a link to your signed NDA document instead.</span>
+        <span class="field-error">Please type your name to sign.</span>
+      </div>
+
+      <div class="form-field">
+        <div class="checkbox-group">
+          <label class="checkbox-option">
+            <input type="checkbox" id="nda-ack" name="zoho_nda_ack" required data-required>
+            I acknowledge and agree to the Spark Brand Media NDA terms.
+          </label>
+        </div>
+        <span class="field-error">Please acknowledge the NDA terms to continue.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="notes">Anything else we should know? <span class="optional">(optional)</span></label>
+        <textarea id="notes" name="zoho_notes"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Complete Onboarding</button>
+    </form>
+
+    <!--
+      APPROACH B (alternative) — Zoho Form iframe embed.
+      Uncomment and replace with the embed code from your Zoho Forms dashboard
+      (Share > Embed on Website > Iframe) if you'd rather not maintain a
+      hand-built form + field-name mapping.
+
+    <iframe
+      aria-label="Spark Brand Media Onboarding Form"
+      src="ZOHO_FORM_EMBED_URL_HERE"
+      style="width: 100%; height: 1200px; border: none;"
+      title="Onboarding Form">
+    </iframe>
+    -->
+
+    <div id="form-success" class="form-success" role="status">
+      <p><strong>Thanks — that's a wrap for now.</strong> This is a placeholder confirmation. Once the form is connected to a real Zoho Form endpoint, submissions will go there instead of showing this message.</p>
+    </div>
+
+    <p class="form-note">Once this is submitted, we'll confirm your dedicated portal within 1–2 business days and you can start submitting briefs.</p>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>Spark Brand Media</h2>
+        <p>White-label creative for Amazon agencies.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html#services">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="onboarding.html">Get Started</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> Spark Brand Media. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Lucide icons (line-style, monochrome) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
