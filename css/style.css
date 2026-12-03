@@ -1005,6 +1005,7 @@ html.js .reveal.is-visible {
   }
 
   .nav-links a:not(.btn) {
+    display: block;
     padding: 0.75rem 0;
     border-bottom: 1px solid var(--color-border);
   }
@@ -1054,5 +1055,370 @@ html.js .reveal.is-visible {
 
   .hero-ctas .btn {
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Portfolio page (portfolio.html) + active nav link
+   ========================================================================== */
+
+/* ---- Active nav / footer link ---------------------------------------- */
+
+.nav-links a[aria-current="page"],
+.footer-links a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+/* ---- Section filter chips (sticky anchor nav) --------------------------- */
+
+/* Heights the sticky chip bar and anchor jumps are measured against:
+   the site header is 83px tall (73px at ≤700px), the chip bar 68px. */
+:root {
+  --portfolio-header-h: 83px;
+  --portfolio-bar-h: 68px;
+}
+
+.portfolio-page-header {
+  padding-bottom: var(--space-4);
+  scroll-margin-top: var(--portfolio-header-h);
+}
+
+.portfolio-filters-bar {
+  position: sticky;
+  top: var(--portfolio-header-h);
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+/* Once the bar is stuck, it carries the divider line instead of the header */
+.portfolio-filters-bar.is-stuck {
+  border-bottom-color: var(--color-border);
+}
+
+body:has(.portfolio-filters-bar.is-stuck) .site-header {
+  border-bottom-color: transparent;
+}
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.portfolio-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.portfolio-chip:hover {
+  border-color: var(--color-text);
+}
+
+.portfolio-chip.is-active {
+  background: var(--color-invert-bg);
+  border-color: var(--color-invert-bg);
+  color: var(--color-invert-text);
+}
+
+/* Keep section headings clear of the sticky header + chip bar on anchor jumps.
+   Sections already have 96px top padding; pull back 48px so the number
+   lands ~48px below the chip bar. */
+.portfolio-section {
+  scroll-margin-top: calc(var(--portfolio-header-h) + var(--portfolio-bar-h) - var(--space-5));
+}
+
+/* ---- Two-column layout (sections 01–03) -------------------------------- */
+
+.portfolio-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-5) var(--space-6);
+}
+
+.portfolio-text {
+  flex: 0 1 360px;
+  max-width: 360px;
+}
+
+.portfolio-media {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.portfolio-desc {
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+}
+
+/* ---- Spec list ------------------------------------------------------ */
+
+.portfolio-specs {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.portfolio-specs dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.portfolio-specs dd {
+  margin: 0.125rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---- Bordered grids (same treatment as .services-grid) ------------------ */
+
+.portfolio-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.portfolio-grid--3x3,
+.portfolio-grid--3col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* A cell holds either a placeholder or, later, an <img>. Swap the inner
+   content and drop the --placeholder modifier. */
+.portfolio-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #FAFAFA;
+  min-width: 0;
+}
+
+.portfolio-cell > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-cell--story {
+  aspect-ratio: 5 / 6;
+}
+
+.portfolio-cell--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: var(--space-1);
+  text-align: center;
+}
+
+.portfolio-cell--placeholder svg {
+  width: 22px;
+  height: 22px;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.portfolio-cell-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.portfolio-cell-sub {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  line-height: 1.3;
+}
+
+/* ---- Tall A+ scroll frame ---------------------------------------------- */
+
+.portfolio-figure {
+  margin: 0;
+}
+
+.portfolio-scroll {
+  height: 720px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #FAFAFA;
+}
+
+.portfolio-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Captions ----------------------------------------------------------- */
+
+.portfolio-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-2);
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.portfolio-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.portfolio-scroll-hint svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Stacked layout (sections 04–05) ------------------------------------ */
+
+.portfolio-stacked-media {
+  margin-top: 40px;
+}
+
+/* ---- Storefront frame --------------------------------------------------- */
+
+.portfolio-storefront {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.portfolio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portfolio-tabs li {
+  padding: 0.875rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.portfolio-tabs li.is-active {
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom-color: var(--color-text);
+}
+
+.portfolio-cell--storefront {
+  aspect-ratio: 1112 / 560;
+}
+
+/* ---- Portfolio responsive ----------------------------------------------- */
+
+@media (max-width: 900px) {
+  .portfolio-split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portfolio-text {
+    flex: none;
+    max-width: 640px;
+  }
+
+  .portfolio-media {
+    flex: none;
+    width: 100%;
+  }
+
+  /* One swipeable row instead of wrapping, so the sticky bar stays short.
+     The auto margins keep the row centered when it fits and let it scroll
+     from the first chip when it doesn't. */
+  .portfolio-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .portfolio-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-chip:first-child {
+    margin-left: auto;
+  }
+
+  .portfolio-chip:last-child {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --portfolio-header-h: 73px;
+  }
+
+  .portfolio-scroll {
+    height: 520px;
+  }
+
+  .portfolio-grid--3col {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-tabs {
+    padding: 0 var(--space-2);
+    gap: 0 var(--space-2);
+  }
+}
+
+@media (max-width: 520px) {
+  /* 3×3 cells get small on phones: keep only the icon + main label */
+  .portfolio-grid--3x3 .portfolio-cell-sub {
+    display: none;
+  }
+
+  .portfolio-grid--3x3 .portfolio-cell-label {
+    font-size: 0.6875rem;
+  }
+
+  .portfolio-grid--3x3 .portfolio-cell--placeholder svg {
+    width: 18px;
+    height: 18px;
   }
 }

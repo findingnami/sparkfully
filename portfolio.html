@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Sparkfully</title>
+<meta name="description" content="Sample listing images, Basic and Premium A+ Content, brand stories, and storefronts from Sparkfully — white-label Amazon creative, delivered unbranded for agencies.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<!-- ===================== HEADER / NAV ===================== -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-logo">Sparkfully</a>
+
+    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+    <div class="nav-primary">
+      <ul class="nav-links">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="portfolio.html" aria-current="page">Work</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <a href="pricing.html" class="btn btn-primary">Get Started →</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <section class="page-header portfolio-page-header container" id="portfolio">
+    <div class="page-header-inner">
+      <span class="eyebrow">Our Work</span>
+      <h1>Sample work from the design bench.</h1>
+      <p>A look at the listing images, A+ Content, brand stories, and storefronts we build — delivered unbranded, so you can hand them off under your name.</p>
+    </div>
+  </section>
+
+  <!-- Sticky section nav: stays under the site header while scrolling.
+       js/main.js (initPortfolioFilters) highlights the chip for the section in view. -->
+  <div class="portfolio-filters-bar">
+    <nav class="portfolio-filters container" aria-label="Portfolio sections">
+      <a href="#portfolio" class="portfolio-chip is-active" aria-current="location">All work</a>
+      <a href="#listing-images" class="portfolio-chip">Listing Images</a>
+      <a href="#basic-a-plus" class="portfolio-chip">Basic A+</a>
+      <a href="#premium-a-plus" class="portfolio-chip">Premium A+</a>
+      <a href="#brand-story" class="portfolio-chip">Brand Story</a>
+      <a href="#storefront" class="portfolio-chip">Storefront Design</a>
+    </nav>
+  </div>
+
+  <!-- ===================== 01 LISTING IMAGES ===================== -->
+  <section class="section container reveal portfolio-section" id="listing-images" aria-labelledby="listing-images-heading">
+    <div class="portfolio-split">
+      <div class="portfolio-text">
+        <span class="step-number">01</span>
+        <h2 class="section-heading" id="listing-images-heading">Listing Images</h2>
+        <p class="portfolio-desc">A complete nine-image set built to convert and stay compliant — hero, infographics, and lifestyle, all in one consistent style.</p>
+        <dl class="portfolio-specs">
+          <div>
+            <dt>Deliverable</dt>
+            <dd>Set of 9 images</dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd>Square, 1:1</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="portfolio-media">
+        <!-- TODO: replace placeholder with sample -->
+        <!-- To swap in a real image, replace a cell's inner content with
+             <img src="images/portfolio/…" alt="…" width="…" height="…" loading="lazy">
+             and drop the .portfolio-cell--placeholder modifier. -->
+        <ul class="portfolio-grid portfolio-grid--3x3">
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 1</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 2</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 3</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 4</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 5</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 6</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 7</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 8</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+          <li class="portfolio-cell portfolio-cell--placeholder"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Listing image 9</span><span class="portfolio-cell-sub">Add sample · 1:1</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 BASIC A+ ===================== -->
+  <section class="section container reveal portfolio-section" id="basic-a-plus" aria-labelledby="basic-a-plus-heading">
+    <div class="portfolio-split">
+      <div class="portfolio-text">
+        <span class="step-number">02</span>
+        <h2 class="section-heading" id="basic-a-plus-heading">Basic A+ Content</h2>
+        <p class="portfolio-desc">Standard-module A+ built around a real conversion sequence: hero, feature callouts, icon row, lifestyle, and a closing brand moment — in the order shoppers need them.</p>
+        <dl class="portfolio-specs">
+          <div>
+            <dt>Deliverable</dt>
+            <dd>Basic A+ page</dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd>Home &amp; Kitchen</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="portfolio-media portfolio-figure">
+        <div class="portfolio-scroll" tabindex="0" role="region" aria-label="Scrollable preview of the Basic A+ Content sample">
+          <img src="images/portfolio/basic-aplus-gold.webp"
+               width="2048" height="5214" loading="lazy"
+               alt="Basic A+ Content page for a set of six bohemian ceramic mugs, in black and gold. Modules run top to bottom: a brand hero with the mugs on a dark tabletop; a 'Color and character in every sip' banner noting a set of six 12 oz mugs; six feature callouts (vibrant boho art, generous 12 oz size, easy-grip handle, wide mouth rim, durable ceramic, gift-ready set) beside a latte close-up; a gold icon row (six unique patterns, 12 oz capacity, comfort grip handle, microwave and dishwasher safe); a lifestyle module with lead-free, 12 oz, heat-retention and chip-resistant badges and 4.9 by 4 inch dimensions; and a closing 'The art of everyday dining' brand story.">
+        </div>
+        <figcaption class="portfolio-caption">
+          <span>Sample · Basic A+ · Home &amp; Kitchen</span>
+          <span class="portfolio-scroll-hint"><i data-lucide="arrow-down" aria-hidden="true"></i>Scroll to view full page</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 03 PREMIUM A+ ===================== -->
+  <section class="section container reveal portfolio-section" id="premium-a-plus" aria-labelledby="premium-a-plus-heading">
+    <div class="portfolio-split">
+      <div class="portfolio-text">
+        <span class="step-number">03</span>
+        <h2 class="section-heading" id="premium-a-plus-heading">Premium A+ Content</h2>
+        <p class="portfolio-desc">Full-width Premium A+ with richer storytelling: use cases, key benefits, how-to steps, FAQs, and a comparison chart that closes the sale.</p>
+        <dl class="portfolio-specs">
+          <div>
+            <dt>Deliverable</dt>
+            <dd>Premium A+ page</dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd>Food &amp; Beverage</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="portfolio-media portfolio-figure">
+        <div class="portfolio-scroll" tabindex="0" role="region" aria-label="Scrollable preview of the Premium A+ Content sample">
+          <img src="images/portfolio/premium-aplus-blue.webp"
+               width="2048" height="6083" loading="lazy"
+               alt="Premium A+ Content page for a zero-sugar electrolyte drink mix in stick packs, in deep blue and cyan. Modules run top to bottom: a 'A fountain of flavor' hero with four flavored stick packs and fruit splash, noting 0 sugar, 3x electrolytes and a 20 pack; four use cases (workouts, travel and heat, daily focus, sleep and recovery); a benefits module listing 0 g sugar, non-GMO, allergen free, no artificial dyes, electrolytes, vitamins C, B6 and B12, pink Himalayan sea salt and natural fruit flavor; an 'Every sip counts' giving-back banner; four how-to steps from tearing a stick pack to drinking; three FAQ cards; and a comparison chart of the variety pack against four single-flavor packs.">
+        </div>
+        <figcaption class="portfolio-caption">
+          <span>Sample · Premium A+ · Food &amp; Beverage</span>
+          <span class="portfolio-scroll-hint"><i data-lucide="arrow-down" aria-hidden="true"></i>Scroll to view full page</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 04 BRAND STORY ===================== -->
+  <section class="section container reveal portfolio-section" id="brand-story" aria-labelledby="brand-story-heading">
+    <span class="step-number">04</span>
+    <h2 class="section-heading" id="brand-story-heading">Brand Story</h2>
+    <p class="section-body">A cohesive brand narrative module that ties your client's catalog together.</p>
+
+    <figure class="portfolio-figure portfolio-stacked-media">
+      <!-- TODO: replace placeholder with sample -->
+      <ul class="portfolio-grid portfolio-grid--3col">
+        <li class="portfolio-cell portfolio-cell--placeholder portfolio-cell--story"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Brand Story card 1</span><span class="portfolio-cell-sub">Sample to be added</span></li>
+        <li class="portfolio-cell portfolio-cell--placeholder portfolio-cell--story"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Brand Story card 2</span><span class="portfolio-cell-sub">Sample to be added</span></li>
+        <li class="portfolio-cell portfolio-cell--placeholder portfolio-cell--story"><i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Brand Story card 3</span><span class="portfolio-cell-sub">Sample to be added</span></li>
+      </ul>
+      <figcaption class="portfolio-caption">
+        <span>Sample · Brand Story module</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== 05 STOREFRONT ===================== -->
+  <section class="section container reveal portfolio-section" id="storefront" aria-labelledby="storefront-heading">
+    <span class="step-number">05</span>
+    <h2 class="section-heading" id="storefront-heading">Storefront Design</h2>
+    <p class="section-body">Multi-page storefront builds, including embedded video.</p>
+
+    <figure class="portfolio-figure portfolio-stacked-media">
+      <div class="portfolio-storefront">
+        <!-- Static page labels for now, not interactive tabs -->
+        <ul class="portfolio-tabs">
+          <li class="is-active">Home</li>
+          <li>Category page</li>
+          <li>Product page</li>
+        </ul>
+        <!-- TODO: replace placeholder with sample -->
+        <div class="portfolio-cell portfolio-cell--placeholder portfolio-cell--storefront">
+          <i data-lucide="image" aria-hidden="true"></i><span class="portfolio-cell-label">Storefront home page</span><span class="portfolio-cell-sub">Sample to be added</span>
+        </div>
+      </div>
+      <figcaption class="portfolio-caption">
+        <span>Sample · Multi-page storefront</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-band container reveal">
+    <h2>Want work like this for your clients?</h2>
+    <p>Pick a plan and send your first brief. Everything ships unbranded, on your timeline, under your name.</p>
+    <div class="hero-ctas">
+      <a href="pricing.html" class="btn btn-primary">Get Started →</a>
+      <a href="pricing.html" class="link-underline">See pricing</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>Sparkfully</h2>
+        <p>White-label creative for Amazon agencies.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html#services">Services</a>
+        <a href="portfolio.html" aria-current="page">Work</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="pricing.html">Get Started</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> Sparkfully. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Lucide icons (line-style, monochrome) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

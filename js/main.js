@@ -8,7 +8,105 @@ document.addEventListener('DOMContentLoaded', function () {
   initFaqAccordion();
   initOnboardingForm();
   initFooterYear();
+  initPortfolioFilters();
 });
+
+// ---- Portfolio: sticky section chips ---------------------------------------
+// Highlights the chip for the section in view, keeps that chip visible in the
+// swipeable row on small screens, and marks the bar as stuck so it can show
+// its divider. Without JS the chips are still plain anchor links.
+
+function initPortfolioFilters() {
+  var bar = document.querySelector('.portfolio-filters-bar');
+  if (!bar) return;
+
+  var row = bar.querySelector('.portfolio-filters');
+  var chips = Array.prototype.slice.call(row.querySelectorAll('.portfolio-chip'));
+  var allChip = chips[0];
+  var sections = chips.slice(1).map(function (chip) {
+    return { chip: chip, el: document.querySelector(chip.getAttribute('href')) };
+  }).filter(function (s) { return s.el; });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = null;
+  var lockedUntilScrollEnds = false;
+  var scrollEndTimer = null;
+  var ticking = false;
+
+  function setActive(chip) {
+    if (chip === current) return;
+    current = chip;
+    chips.forEach(function (c) {
+      var on = c === chip;
+      c.classList.toggle('is-active', on);
+      if (on) c.setAttribute('aria-current', 'location');
+      else c.removeAttribute('aria-current');
+    });
+    // Keep the active chip in view when the row scrolls sideways (≤900px)
+    if (row.scrollWidth > row.clientWidth) {
+      var left = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  function update() {
+    ticking = false;
+    var barTop = parseFloat(getComputedStyle(bar).top) || 0;
+    var barRect = bar.getBoundingClientRect();
+    var stuck = barRect.top <= barTop + 0.5 && window.scrollY > 0;
+    bar.classList.toggle('is-stuck', stuck);
+
+    if (lockedUntilScrollEnds) return;
+
+    // Until the bar is pinned the visitor is still at the page intro: "All
+    // work". After that, the active section is the last one whose top has
+    // passed a line a little below the chip bar.
+    var line = barRect.bottom + 120;
+    var active = allChip;
+    if (stuck) {
+      sections.forEach(function (s) {
+        if (s.el.getBoundingClientRect().top <= line) active = s.chip;
+      });
+    }
+    // At the very bottom the last section may never reach the line
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      active = sections[sections.length - 1].chip;
+    }
+    setActive(active);
+  }
+
+  function onScroll() {
+    // After a chip click, hold its highlight until the smooth scroll settles
+    // so the chips in between don't flicker on.
+    if (lockedUntilScrollEnds) {
+      clearTimeout(scrollEndTimer);
+      scrollEndTimer = setTimeout(function () {
+        lockedUntilScrollEnds = false;
+        update();
+      }, 150);
+    }
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      setActive(chip);
+      lockedUntilScrollEnds = true;
+      clearTimeout(scrollEndTimer);
+      // If the page doesn't need to move, release the lock anyway
+      scrollEndTimer = setTimeout(function () {
+        lockedUntilScrollEnds = false;
+      }, 1000);
+    });
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+}
 
 // ---- Footer year ----------------------------------------------------
 
