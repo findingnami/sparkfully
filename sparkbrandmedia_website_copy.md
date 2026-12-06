@@ -1,4 +1,4 @@
-# Spark Brand Media — Website Copy & Build Reference
+# Sparkfully — Website Copy & Build Reference
 
 > Reference doc for building the site. Contains: brand direction, site structure, full page copy, and component notes. Written for a single Claude Code build pass — copy is final-ish, structure is suggested and flexible.
 
@@ -39,7 +39,7 @@ No blog, no case studies page yet — add these later once you have real partner
 
 ### 3.1 Nav
 ```
-Spark Brand Media          Services   Pricing   FAQ          [Get Started →]
+Sparkfully          Services   Pricing   FAQ          [Get Started →]
 ```
 Sticky, minimal, white background, thin bottom border on scroll.
 
@@ -156,12 +156,12 @@ See Section 5 below for full FAQ copy — pull top 4 for homepage: white-labelin
 ### 3.10 Footer
 
 ```
-Spark Brand Media
+Sparkfully
 White-label creative for Amazon agencies.
 
 Services      Pricing      FAQ      Get Started
 
-© [year] Spark Brand Media. All rights reserved.
+© [year] Sparkfully. All rights reserved.
 ```
 Keep footer minimal — no social icons needed unless you're actually active on a platform. If you are, list only that one.
 

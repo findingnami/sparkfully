@@ -1,4 +1,4 @@
-// Spark Brand Media — shared site behavior (no dependencies)
+// Sparkfully — shared site behavior (no dependencies)
 
 document.addEventListener('DOMContentLoaded', function () {
   initLucideIcons();
