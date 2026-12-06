@@ -57,8 +57,7 @@
         <div class="plan-price">$399<span>/mo</span></div>
         <div class="plan-credits">24 credits</div>
         <p class="plan-covers">Roughly covers 1 listing image set + 1 brand story, or 1 Premium A+ page + 1 video.</p>
-        <div class="paypal-slot" id="paypal-starter" data-plan="starter"></div>
-        <p class="plan-status" role="status" aria-live="polite" hidden></p>
+        <button type="button" class="btn btn-primary btn-block" data-plan="starter" data-name="Starter" data-price="$399/mo" aria-haspopup="dialog">Choose Starter →</button>
       </div>
 
       <div class="plan-card is-highlighted">
@@ -66,8 +65,7 @@
         <div class="plan-price">$699<span>/mo</span></div>
         <div class="plan-credits">48 credits</div>
         <p class="plan-covers">Roughly covers 4–6 active client accounts.</p>
-        <div class="paypal-slot" id="paypal-growth" data-plan="growth"></div>
-        <p class="plan-status" role="status" aria-live="polite" hidden></p>
+        <button type="button" class="btn btn-primary btn-block" data-plan="growth" data-name="Growth" data-price="$699/mo" aria-haspopup="dialog">Choose Growth →</button>
       </div>
 
       <div class="plan-card">
@@ -75,8 +73,7 @@
         <div class="plan-price">$1,499<span>/mo</span></div>
         <div class="plan-credits">112 credits</div>
         <p class="plan-covers">Roughly covers 10+ active client accounts.</p>
-        <div class="paypal-slot" id="paypal-scale" data-plan="scale"></div>
-        <p class="plan-status" role="status" aria-live="polite" hidden></p>
+        <button type="button" class="btn btn-primary btn-block" data-plan="scale" data-name="Scale" data-price="$1,499/mo" aria-haspopup="dialog">Choose Scale →</button>
       </div>
     </div>
 
@@ -154,6 +151,18 @@
     <p>Choose a plan above.</p>
   </section>
 
+  <!-- ===================== CHECKOUT MODAL ===================== -->
+  <div class="pp-modal" id="pp-modal" hidden>
+    <div class="pp-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pp-modal-title" tabindex="-1">
+      <button type="button" class="pp-modal-close" aria-label="Close checkout">&times;</button>
+      <span class="plan-label">Subscribe</span>
+      <h2 class="pp-modal-title" id="pp-modal-title"></h2>
+      <div class="plan-price" id="pp-modal-price"></div>
+      <div class="pp-modal-buttons" id="pp-modal-buttons"></div>
+      <p class="plan-status" id="pp-modal-status" role="status" aria-live="polite" hidden></p>
+    </div>
+  </div>
+
 </main>
 
 <!-- ===================== FOOTER ===================== -->
@@ -203,74 +212,155 @@ var PAYPAL_CONFIG = {
   var env = PAYPAL_CONFIG.sandbox ? 'sandbox' : 'live';
   var clientId = PAYPAL_CONFIG.clientId[env];
   var planIds = PAYPAL_CONFIG.plans[env];
-  var grid = document.querySelector('.plans-grid');
 
-  function slotFor(plan) { return document.getElementById('paypal-' + plan); }
-  function statusFor(plan) { return slotFor(plan).parentNode.querySelector('.plan-status'); }
+  var modal = document.getElementById('pp-modal');
+  var dialog = modal.querySelector('.pp-modal-dialog');
+  var titleEl = document.getElementById('pp-modal-title');
+  var priceEl = document.getElementById('pp-modal-price');
+  var holderWrap = document.getElementById('pp-modal-buttons');
+  var statusEl = document.getElementById('pp-modal-status');
 
-  function showStatus(plan, message) {
-    var el = statusFor(plan);
-    el.textContent = message;
-    el.hidden = false;
-  }
-  function clearStatus(plan) { statusFor(plan).hidden = true; }
-
-  function showAllStatus(message) {
-    Object.keys(planIds).forEach(function (plan) { showStatus(plan, message); });
-  }
-
-  // Placeholders still in place -> don't load the SDK; tell the visitor plainly.
   var unconfigured = /YOUR_PAYPAL|_PLAN_ID/.test(clientId + JSON.stringify(planIds));
-  if (unconfigured) {
-    showAllStatus('Checkout is being set up. Please email us to get started.');
-    return;
+  var sdkState = 'idle'; // idle | loading | ready | failed
+  var sdkWaiters = [];
+  var instances = [];
+  var openToken = 0;
+  var lastTrigger = null;
+  var inerted = [];
+
+  // Modal must be a direct child of <body> so the rest of the page can be made inert.
+  document.body.appendChild(modal);
+
+  // Everything behind the modal becomes inert: no Tab/click/screen-reader access.
+  function setBackgroundInert(on) {
+    if (on) {
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el !== modal && el.tagName !== 'SCRIPT') { el.inert = true; inerted.push(el); }
+      });
+    } else {
+      inerted.splice(0).forEach(function (el) { el.inert = false; });
+    }
   }
 
-  function renderButtons() {
-    Object.keys(planIds).forEach(function (plan) {
-      var slot = slotFor(plan);
-      // PayPal and card are rendered as two separate buttons (stacked), which
-      // avoids the "Powered by PayPal" line shown under the combined layout.
-      [paypal.FUNDING.PAYPAL, paypal.FUNDING.CARD].forEach(function (funding) {
-        var holder = document.createElement('div');
-        holder.className = 'paypal-btn';
-        slot.appendChild(holder);
-        var isPayPal = funding === paypal.FUNDING.PAYPAL;
-        var button = paypal.Buttons({
-          fundingSource: funding,
-          style: { shape: 'pill', color: isPayPal ? 'silver' : 'black', label: isPayPal ? 'subscribe' : 'pay', height: 45 },
-          createSubscription: function (data, actions) {
-            clearStatus(plan);
-            return actions.subscription.create({ plan_id: planIds[plan] });
-          },
-          onApprove: function (data) {
-            // Show a confirming state, then hand off to onboarding.
-            grid.classList.add('is-confirming');
-            slot.innerHTML = '';
-            showStatus(plan, 'Confirming your subscription…');
-            window.location.href = 'onboarding.html?sub=' + encodeURIComponent(data.subscriptionID) +
-              '&plan=' + encodeURIComponent(plan);
-          },
-          onCancel: function () {
-            showStatus(plan, 'No problem — checkout was cancelled and you have not been charged. You can try again any time.');
-          },
-          onError: function () {
-            showStatus(plan, 'Something went wrong with PayPal checkout. Please try again, or email us and we will help.');
-          }
-        });
-        if (button.isEligible()) button.render(holder); else slot.removeChild(holder);
+  function showStatus(msg) { statusEl.textContent = msg; statusEl.hidden = false; }
+  function clearStatus() { statusEl.hidden = true; statusEl.textContent = ''; }
+
+  // Load the PayPal SDK once (started at page load so the modal opens fast).
+  function loadSdk(cb) {
+    if (sdkState === 'ready') return cb(true);
+    if (sdkState === 'failed') return cb(false);
+    sdkWaiters.push(cb);
+    if (sdkState === 'loading') return;
+    sdkState = 'loading';
+    var s = document.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) +
+      '&vault=true&intent=subscription&currency=USD';
+    s.onload = function () { sdkState = 'ready'; sdkWaiters.splice(0).forEach(function (f) { f(true); }); };
+    s.onerror = function () { sdkState = 'failed'; sdkWaiters.splice(0).forEach(function (f) { f(false); }); };
+    document.head.appendChild(s);
+  }
+  if (!unconfigured) loadSdk(function () {});
+
+  function destroyButtons() {
+    instances.splice(0).forEach(function (b) {
+      try { var r = b.close(); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    });
+    holderWrap.innerHTML = '';
+  }
+
+  function renderButtons(plan, token) {
+    var eligible = 0;
+    [paypal.FUNDING.PAYPAL, paypal.FUNDING.CARD].forEach(function (funding) {
+      var isPayPal = funding === paypal.FUNDING.PAYPAL;
+      var button = paypal.Buttons({
+        fundingSource: funding,
+        style: { shape: 'pill', color: isPayPal ? 'silver' : 'black', label: isPayPal ? 'subscribe' : 'pay', height: 45 },
+        createSubscription: function (data, actions) {
+          clearStatus();
+          return actions.subscription.create({ plan_id: planIds[plan] });
+        },
+        onApprove: function (data) {
+          // Show a confirming state, then hand off to onboarding.
+          destroyButtons();
+          showStatus('Confirming your subscription…');
+          window.location.href = 'onboarding.html?sub=' + encodeURIComponent(data.subscriptionID) +
+            '&plan=' + encodeURIComponent(plan);
+        },
+        onCancel: function () {
+          showStatus('No problem — checkout was cancelled and you have not been charged. You can try again any time.');
+        },
+        onError: function () {
+          showStatus('Something went wrong with PayPal checkout. Please try again, or email us and we will help.');
+        }
       });
+      if (!button.isEligible()) return; // hidden: never rendered
+      eligible++;
+      var holder = document.createElement('div');
+      holder.className = 'paypal-btn';
+      holderWrap.appendChild(holder);
+      instances.push(button);
+      button.render(holder).catch(function () {
+        if (token === openToken) showStatus('Something went wrong loading PayPal checkout. Please close this and try again.');
+      });
+    });
+    if (!eligible) showStatus('Online checkout isn\'t available in this browser. Please email us to get started.');
+  }
+
+  function focusables() {
+    return Array.prototype.slice.call(
+      dialog.querySelectorAll('button, [href], iframe, input, [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  }
+
+  function openModal(trigger) {
+    var plan = trigger.getAttribute('data-plan');
+    lastTrigger = trigger;
+    openToken++;
+    var token = openToken;
+    titleEl.textContent = trigger.getAttribute('data-name') + ' plan';
+    priceEl.textContent = trigger.getAttribute('data-price');
+    clearStatus();
+    destroyButtons();
+    modal.hidden = false;
+    setBackgroundInert(true);
+    document.body.classList.add('pp-modal-open');
+    dialog.focus();
+
+    if (unconfigured) { showStatus('Checkout is being set up. Please email us to get started.'); return; }
+    if (sdkState !== 'ready') showStatus('Loading secure checkout…');
+    loadSdk(function (ok) {
+      if (token !== openToken || modal.hidden) return; // closed or reopened meanwhile
+      if (!ok) { showStatus('We could not load PayPal checkout. Please refresh, or email us to get started.'); return; }
+      clearStatus();
+      renderButtons(plan, token);
     });
   }
 
-  var s = document.createElement('script');
-  s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) +
-    '&vault=true&intent=subscription&currency=USD';
-  s.onload = renderButtons;
-  s.onerror = function () {
-    showAllStatus('We could not load PayPal checkout. Please refresh, or email us to get started.');
-  };
-  document.head.appendChild(s);
+  function closeModal() {
+    if (modal.hidden) return;
+    openToken++;
+    destroyButtons();
+    modal.hidden = true;
+    setBackgroundInert(false);
+    document.body.classList.remove('pp-modal-open');
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.plans-grid button[data-plan]'), function (btn) {
+    btn.addEventListener('click', function () { openModal(btn); });
+  });
+  modal.querySelector('.pp-modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeModal(); }); // click outside
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    var items = focusables();
+    if (!items.length) { e.preventDefault(); dialog.focus(); return; }
+    var first = items[0], last = items[items.length - 1], active = document.activeElement;
+    if (e.shiftKey && (active === first || active === dialog)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 
