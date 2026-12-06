@@ -238,7 +238,7 @@ var PAYPAL_CONFIG = {
         var isPayPal = funding === paypal.FUNDING.PAYPAL;
         var button = paypal.Buttons({
           fundingSource: funding,
-          style: { shape: 'rect', color: isPayPal ? 'silver' : 'black', label: isPayPal ? 'subscribe' : 'pay', height: 45 },
+          style: { shape: 'pill', color: isPayPal ? 'silver' : 'black', label: isPayPal ? 'subscribe' : 'pay', height: 45 },
           createSubscription: function (data, actions) {
             clearStatus(plan);
             return actions.subscription.create({ plan_id: planIds[plan] });
