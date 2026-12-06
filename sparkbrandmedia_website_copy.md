@@ -25,11 +25,11 @@ Recommend 3 pages to keep it minimal and fast to build:
 1. **Home** (`/`) — everything a prospective agency needs to decide to sign up
 2. **Pricing** (`/pricing`) — the plans, standalone (linkable, shareable), with self-serve checkout
 3. **Checkout** — no separate page needed; PayPal Subscription buttons render in each plan card directly from the plan buttons on the Pricing page
-4. **Onboarding** (`/onboarding`) — shown immediately post-payment; collects brand guidelines, NDA signature, and portal setup info before any production work begins
+4. **Onboarding** (`/onboarding`) — shown immediately post-payment; collects brand guidelines and portal setup info before any production work begins
 
 Optional 5th page if useful later: **FAQ** (`/faq`) — copy included below in case you want it standalone instead of embedded on Home.
 
-**Flow logic:** payment happens *before* onboarding, but production doesn't start until onboarding (NDA + brand guidelines) is complete. This gets cash in hand fast while still protecting you from starting unbriefed, unprotected work.
+**Flow logic:** payment happens *before* onboarding, but production doesn't start until onboarding (brand guidelines) is complete. This gets cash in hand fast while still protecting you from starting unbriefed, unprotected work.
 
 No blog, no case studies page yet — add these later once you have real partner results.
 
@@ -101,7 +101,7 @@ Present as a clean grid (3 columns x 2 rows, or a simple list with icons — kee
 Four short points, presented as a clean list or 2x2 grid — no heavy icons needed, just bold micro-headline + one line:
 
 - **Fully white-label**
-  No watermarks, no branded file names, no Spark mentioned anywhere. NDA on every partnership.
+  No watermarks, no branded file names, no Spark mentioned anywhere.
 
 - **One team, every client**
   A dedicated design slot assigned to your agency — consistent style and brand memory across your whole roster.
@@ -122,7 +122,7 @@ Simple numbered horizontal steps (4 steps), text-led:
    Pick the plan that fits your client roster and pay upfront — no sales call required.
 
 2. **Onboard**
-   Right after payment, share your brand guidelines, tone, and preferred formats. We build your dedicated portal, sign the NDA, and set up your Drive structure.
+   Right after payment, share your brand guidelines, tone, and preferred formats. We build your dedicated portal, and set up your Drive structure.
 
 3. **Submit briefs**
    Every project starts as a ticket — brief, references, deadline. Simple, trackable, async.
@@ -226,7 +226,7 @@ Render as a clean table. This shows credit cost per service only — do not refe
 
 **Heading:** `Billing`
 - Pay upfront by card at checkout; billed monthly thereafter
-- Onboarding (NDA + brand guidelines) begins right after payment — production starts once onboarding is complete
+- Onboarding (brand guidelines) begins right after payment — production starts once onboarding is complete
 - Unused credits roll over one month, then expire
 - Additional credits billed automatically at $20/credit, no work stoppage
 - Cancel anytime; 1–2 month minimum commitment applies to new partnerships
@@ -239,7 +239,7 @@ Render as a clean table. This shows credit cost per service only — do not refe
 ## 5. FAQ (full — embed on Home top 4-5, or use as standalone /faq page)
 
 **Is this really white-label?**
-Yes. No watermarks, no file metadata, no mention of Spark anywhere in the deliverable. Every partnership starts with an NDA.
+Yes. No watermarks, no file metadata, no mention of Spark anywhere in the deliverable.
 
 **Do you talk to our clients directly?**
 No. All communication runs through your team. We never contact your end client.
@@ -254,7 +254,7 @@ No work stoppage. Extra credits are billed automatically at $20/credit and invoi
 Yes, for one month. After that, they expire.
 
 **Is there a minimum commitment?**
-Yes, 1–2 months, given the setup involved in onboarding a new agency (brand guidelines, portal, NDA).
+Yes, 1–2 months, given the setup involved in onboarding a new agency (brand guidelines, portal).
 
 **How do we pay?**
 By card at checkout, billed monthly. No invoicing wait — you're set up the same day you sign up.
@@ -280,7 +280,6 @@ We're based in the Philippines, working async-friendly hours with solid overlap 
 - Brand guidelines (file upload, optional — a link works too)
 - Preferred file formats / naming conventions (optional)
 - What do you need first? (multi-select: Listing Images, A+ Content, Brand Story, Storefront, Video, Copywriting, Social Creatives, Not sure yet)
-- NDA acknowledgment (checkbox + e-signature or link to signed doc)
 - Anything else we should know? (optional, open text)
 
 **Submit button:** `Complete Onboarding`

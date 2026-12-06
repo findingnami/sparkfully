@@ -63,8 +63,7 @@
         1. Build a form in your Zoho Forms dashboard with fields matching those below:
            Agency name, Your name, Email, Website, Brand guidelines link,
            Preferred file formats / naming conventions, What do you need first
-           (multi-select), NDA acknowledgment (checkbox), Signature (typed name),
-           Anything else (open text).
+           (multi-select), Anything else (open text).
         2. In Zoho Forms, grab the form's POST action URL and each field's
            generated "name" attribute.
         3. Replace ZOHO_FORM_ACTION_URL_HERE below with the real action URL.
@@ -158,23 +157,6 @@
           </label>
         </div>
         <span class="field-error">Please select at least one option.</span>
-      </div>
-
-      <div class="form-field">
-        <label for="signature">Type your full name as e-signature</label>
-        <input type="text" id="signature" name="zoho_signature" required data-required>
-        <span class="form-hint">By typing your name, you acknowledge and agree to the NDA terms. Prefer to sign separately? Paste a link to your signed NDA document instead.</span>
-        <span class="field-error">Please type your name to sign.</span>
-      </div>
-
-      <div class="form-field">
-        <div class="checkbox-group">
-          <label class="checkbox-option">
-            <input type="checkbox" id="nda-ack" name="zoho_nda_ack" required data-required>
-            I acknowledge and agree to the Sparkfully NDA terms.
-          </label>
-        </div>
-        <span class="field-error">Please acknowledge the NDA terms to continue.</span>
       </div>
 
       <div class="form-field">
