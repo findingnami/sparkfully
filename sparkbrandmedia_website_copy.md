@@ -24,7 +24,7 @@ Recommend 3 pages to keep it minimal and fast to build:
 
 1. **Home** (`/`) — everything a prospective agency needs to decide to sign up
 2. **Pricing** (`/pricing`) — the plans, standalone (linkable, shareable), with self-serve checkout
-3. **Checkout** — no separate page needed; Lemon Squeezy opens as an overlay directly from the plan buttons on the Pricing page
+3. **Checkout** — no separate page needed; PayPal Subscription buttons render in each plan card directly from the plan buttons on the Pricing page
 4. **Onboarding** (`/onboarding`) — shown immediately post-payment; collects brand guidelines, NDA signature, and portal setup info before any production work begins
 
 Optional 5th page if useful later: **FAQ** (`/faq`) — copy included below in case you want it standalone instead of embedded on Home.
@@ -294,13 +294,11 @@ We're based in the Philippines, working async-friendly hours with solid overlap 
 
 - Keep the whole build to the 3 pages above (Home, Pricing, Onboarding) + optional /faq — resist adding sections not listed here to keep it genuinely minimal
 - No client logos, testimonials, or case studies sections yet — leave room in the layout to add a simple "Trusted by" strip later, but don't fake placeholder logos now
-- **Checkout: Lemon Squeezy.** This is a static site (GitHub Pages), and Lemon Squeezy works on static sites with no backend required:
-  - Add this script tag once, in the `<head>` or before `</body>` on every page with a plan button (Home pricing preview + full Pricing page): `<script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>`
-  - Do not self-host or bundle this script — Lemon Squeezy advises against it since it may miss feature/security updates
-  - Each plan button (`Choose Starter →`, `Choose Growth →`, `Choose Scale →`) should be an `<a>` tag with class `lemonsqueezy-button`, `href` set to that plan's Lemon Squeezy checkout URL (to be generated in the Lemon Squeezy dashboard per product/variant — placeholder URLs for now, flag as TODO)
-  - Clicking the button opens the checkout in an overlay automatically — no custom JS needed for the basic flow
-  - In the Lemon Squeezy product settings, set the **post-checkout redirect URL** to `/onboarding` so agencies land there immediately after paying
-  - No webhook/serverless function is needed for this basic flow (redirect-only). Note as a future enhancement: a webhook listener (e.g. a Cloudflare Worker) could auto-provision the Zoho Desk portal on `Checkout.Success`, but that's out of scope for the initial static build
+- **Checkout: PayPal Subscriptions (client-side JS SDK).** Config (client ID, plan IDs, sandbox/live flag) lives at the top of the script in `pricing.html`.
+  - Each plan card has a PayPal button container; on approval the visitor is redirected to `onboarding.html?sub=I-XXXX&plan=...`
+  - The query params are display-only, not proof of payment. Verify in the PayPal dashboard before starting work
+  - Extra credits ($20 each) are invoiced separately via PayPal; plain subscriptions cannot bill them automatically
+  - Future enhancement: a PayPal webhook listener (e.g. a Cloudflare Worker) could verify payments and auto-provision the Zoho Desk portal
 - Onboarding form should submit to [Zoho Form / Formspree / your choice] — flag this as a TODO if no backend is wired up yet
 - **Do not reference hours, production time, or labor cost anywhere in the public copy.** Credits are presented purely as a billing unit tied to services, not to internal time estimates.
 - All copy above is close to final; light edits for length/rhythm are fine, but keep the no-hype, direct tone
