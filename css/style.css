@@ -663,6 +663,18 @@ p {
   color: var(--color-text);
 }
 
+.pp-modal-dialog .plan-covers {
+  flex-grow: 0;
+}
+
+.pp-modal-terms {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
 .pp-modal-buttons {
   margin-top: var(--space-2);
   min-height: 45px;

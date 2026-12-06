@@ -158,6 +158,9 @@
       <span class="plan-label">Subscribe</span>
       <h2 class="pp-modal-title" id="pp-modal-title"></h2>
       <div class="plan-price" id="pp-modal-price"></div>
+      <div class="plan-credits" id="pp-modal-credits"></div>
+      <p class="plan-covers" id="pp-modal-covers"></p>
+      <p class="pp-modal-terms">Pay upfront, then billed monthly. Cancel anytime; 1–2 month minimum commitment applies to new partnerships. Unused credits roll over one month, then expire.</p>
       <div class="pp-modal-buttons" id="pp-modal-buttons"></div>
       <p class="plan-status" id="pp-modal-status" role="status" aria-live="polite" hidden></p>
     </div>
@@ -319,6 +322,10 @@ var PAYPAL_CONFIG = {
     var token = openToken;
     titleEl.textContent = trigger.getAttribute('data-name') + ' plan';
     priceEl.textContent = trigger.getAttribute('data-price');
+    // Plan details are read from the card so the copy lives in one place.
+    var card = trigger.closest('.plan-card');
+    document.getElementById('pp-modal-credits').textContent = card.querySelector('.plan-credits').textContent;
+    document.getElementById('pp-modal-covers').textContent = card.querySelector('.plan-covers').textContent;
     clearStatus();
     destroyButtons();
     modal.hidden = false;
