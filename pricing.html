@@ -228,27 +228,38 @@ var PAYPAL_CONFIG = {
 
   function renderButtons() {
     Object.keys(planIds).forEach(function (plan) {
-      paypal.Buttons({
-        style: { shape: 'rect', color: 'silver', layout: 'horizontal', label: 'subscribe', height: 45, tagline: false },
-        createSubscription: function (data, actions) {
-          clearStatus(plan);
-          return actions.subscription.create({ plan_id: planIds[plan] });
-        },
-        onApprove: function (data) {
-          // Show a confirming state, then hand off to onboarding.
-          grid.classList.add('is-confirming');
-          slotFor(plan).innerHTML = '';
-          showStatus(plan, 'Confirming your subscription…');
-          window.location.href = 'onboarding.html?sub=' + encodeURIComponent(data.subscriptionID) +
-            '&plan=' + encodeURIComponent(plan);
-        },
-        onCancel: function () {
-          showStatus(plan, 'No problem — checkout was cancelled and you have not been charged. You can try again any time.');
-        },
-        onError: function () {
-          showStatus(plan, 'Something went wrong with PayPal checkout. Please try again, or email us and we will help.');
-        }
-      }).render('#paypal-' + plan);
+      var slot = slotFor(plan);
+      // PayPal and card are rendered as two separate buttons (stacked), which
+      // avoids the "Powered by PayPal" line shown under the combined layout.
+      [paypal.FUNDING.PAYPAL, paypal.FUNDING.CARD].forEach(function (funding) {
+        var holder = document.createElement('div');
+        holder.className = 'paypal-btn';
+        slot.appendChild(holder);
+        var isPayPal = funding === paypal.FUNDING.PAYPAL;
+        var button = paypal.Buttons({
+          fundingSource: funding,
+          style: { shape: 'rect', color: isPayPal ? 'silver' : 'black', label: isPayPal ? 'subscribe' : 'pay', height: 45 },
+          createSubscription: function (data, actions) {
+            clearStatus(plan);
+            return actions.subscription.create({ plan_id: planIds[plan] });
+          },
+          onApprove: function (data) {
+            // Show a confirming state, then hand off to onboarding.
+            grid.classList.add('is-confirming');
+            slot.innerHTML = '';
+            showStatus(plan, 'Confirming your subscription…');
+            window.location.href = 'onboarding.html?sub=' + encodeURIComponent(data.subscriptionID) +
+              '&plan=' + encodeURIComponent(plan);
+          },
+          onCancel: function () {
+            showStatus(plan, 'No problem — checkout was cancelled and you have not been charged. You can try again any time.');
+          },
+          onError: function () {
+            showStatus(plan, 'Something went wrong with PayPal checkout. Please try again, or email us and we will help.');
+          }
+        });
+        if (button.isEligible()) button.render(holder); else slot.removeChild(holder);
+      });
     });
   }
 

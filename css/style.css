@@ -614,6 +614,10 @@ p {
   min-height: 45px;
 }
 
+.paypal-btn + .paypal-btn {
+  margin-top: 0.75rem;
+}
+
 .plan-status {
   font-size: 0.875rem;
   color: var(--color-muted);
