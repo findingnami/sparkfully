@@ -229,7 +229,7 @@ var PAYPAL_CONFIG = {
   function renderButtons() {
     Object.keys(planIds).forEach(function (plan) {
       paypal.Buttons({
-        style: { shape: 'rect', color: 'silver', layout: 'vertical', label: 'subscribe', height: 45, tagline: false },
+        style: { shape: 'rect', color: 'silver', layout: 'horizontal', label: 'subscribe', height: 45, tagline: false },
         createSubscription: function (data, actions) {
           clearStatus(plan);
           return actions.subscription.create({ plan_id: planIds[plan] });
