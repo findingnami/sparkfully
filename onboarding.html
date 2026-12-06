@@ -48,6 +48,11 @@
     </div>
   </section>
 
+  <!-- ===================== SUBSCRIPTION CONFIRMATION ===================== -->
+  <section class="container" id="sub-confirmation-wrap" hidden>
+    <div class="form-success is-visible" id="sub-confirmation" role="status"></div>
+  </section>
+
   <!-- ===================== ONBOARDING FORM ===================== -->
   <section class="section container reveal" style="border-bottom: none;">
 
@@ -224,6 +229,30 @@
     </div>
   </div>
 </footer>
+
+<script>
+/*
+  Display-only. The ?sub= and ?plan= query params are NOT proof of payment:
+  anyone can type them into a URL. Never grant access, portal setup or credits
+  based on them. Verify the subscription in the PayPal dashboard (or via
+  webhook / API) before doing any work. Values are validated and written with
+  textContent only. If params are missing or malformed, nothing is shown.
+*/
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var plans = { starter: 'Starter', growth: 'Growth', scale: 'Scale' };
+  var sub = params.get('sub');
+  var plan = plans[(params.get('plan') || '').toLowerCase()];
+  var validSub = sub && /^I-[A-Za-z0-9]{6,40}$/.test(sub);
+  if (!validSub && !plan) return;
+
+  var parts = ['Subscription confirmed'];
+  if (plan) parts.push('plan: ' + plan);
+  if (validSub) parts.push('reference: ' + sub);
+  document.getElementById('sub-confirmation').textContent = parts.join(', ');
+  document.getElementById('sub-confirmation-wrap').hidden = false;
+})();
+</script>
 
 <!-- Lucide icons (line-style, monochrome) -->
 <script src="https://unpkg.com/lucide@latest"></script>

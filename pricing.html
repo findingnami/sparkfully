@@ -13,8 +13,6 @@
 
 <link rel="stylesheet" href="css/style.css">
 
-<!-- Lemon Squeezy checkout overlay script (loaded once per page with plan buttons) -->
-<script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>
 </head>
 <body>
 
@@ -59,8 +57,8 @@
         <div class="plan-price">$399<span>/mo</span></div>
         <div class="plan-credits">24 credits</div>
         <p class="plan-covers">Roughly covers 1 listing image set + 1 brand story, or 1 Premium A+ page + 1 video.</p>
-        <!-- TODO: replace href with your real Lemon Squeezy checkout URL for the Starter plan/variant -->
-        <a href="https://sparkbrandmedia.lemonsqueezy.com/checkout/buy/feef17ce-3f78-409c-b763-b612e529ddea?embed=1" class="lemonsqueezy-button btn btn-primary btn-block">Choose Starter →</a><script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+        <div class="paypal-slot" id="paypal-starter" data-plan="starter"></div>
+        <p class="plan-status" role="status" aria-live="polite" hidden></p>
       </div>
 
       <div class="plan-card is-highlighted">
@@ -68,8 +66,8 @@
         <div class="plan-price">$699<span>/mo</span></div>
         <div class="plan-credits">48 credits</div>
         <p class="plan-covers">Roughly covers 4–6 active client accounts.</p>
-        <!-- TODO: replace href with your real Lemon Squeezy checkout URL for the Growth plan/variant -->
-        <a href="https://sparkbrandmedia.lemonsqueezy.com/checkout/buy/a37742fd-f408-402c-a265-475aa8e031d5?embed=1" class="lemonsqueezy-button btn btn-primary btn-block">Choose Growth →</a><script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+        <div class="paypal-slot" id="paypal-growth" data-plan="growth"></div>
+        <p class="plan-status" role="status" aria-live="polite" hidden></p>
       </div>
 
       <div class="plan-card">
@@ -77,8 +75,8 @@
         <div class="plan-price">$1,499<span>/mo</span></div>
         <div class="plan-credits">112 credits</div>
         <p class="plan-covers">Roughly covers 10+ active client accounts.</p>
-        <!-- TODO: replace href with your real Lemon Squeezy checkout URL for the Scale plan/variant -->
-        <a href="https://sparkbrandmedia.lemonsqueezy.com/checkout/buy/805da65f-15a9-490b-a61e-c20d194e3d37?embed=1" class="lemonsqueezy-button btn btn-primary btn-block">Choose Scale →</a><script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+        <div class="paypal-slot" id="paypal-scale" data-plan="scale"></div>
+        <p class="plan-status" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
 
@@ -142,10 +140,10 @@
   <section class="section container reveal">
     <h2 class="section-heading">Billing</h2>
     <ul class="billing-list">
-      <li>Pay upfront by card at checkout; billed monthly thereafter</li>
+      <li>Pay upfront; billed monthly thereafter. Secure checkout via PayPal. Pay with PayPal balance or card.</li>
       <li>Onboarding (NDA + brand guidelines) begins right after payment — production starts once onboarding is complete</li>
       <li>Unused credits roll over one month, then expire</li>
-      <li>Additional credits billed automatically at $20/credit, no work stoppage</li>
+      <li>Additional credits are $20/credit, invoiced separately via PayPal, no work stoppage</li>
       <li>Cancel anytime; 1–2 month minimum commitment applies to new partnerships</li>
     </ul>
   </section>
@@ -179,6 +177,91 @@
     </div>
   </div>
 </footer>
+
+<!-- ===================== PAYPAL SUBSCRIPTIONS ===================== -->
+<script>
+/*
+  PayPal Subscriptions config — the ONLY place to change keys/plan IDs.
+  - sandbox: true  -> uses the sandbox client ID + sandbox plan IDs (test mode)
+  - sandbox: false -> uses the LIVE client ID + LIVE plan IDs (real money)
+  Only the PUBLIC client ID belongs here. Never put the secret in front-end code.
+  Sandbox and live plan IDs are different, so each environment has its own set.
+*/
+var PAYPAL_CONFIG = {
+  sandbox: true,
+  clientId: {
+    sandbox: 'YOUR_PAYPAL_SANDBOX_CLIENT_ID',
+    live: 'YOUR_PAYPAL_CLIENT_ID'
+  },
+  plans: {
+    sandbox: { starter: 'P-STARTER_SANDBOX_PLAN_ID', growth: 'P-GROWTH_SANDBOX_PLAN_ID', scale: 'P-SCALE_SANDBOX_PLAN_ID' },
+    live:    { starter: 'P-STARTER_PLAN_ID',          growth: 'P-GROWTH_PLAN_ID',          scale: 'P-SCALE_PLAN_ID' }
+  }
+};
+
+(function () {
+  var env = PAYPAL_CONFIG.sandbox ? 'sandbox' : 'live';
+  var clientId = PAYPAL_CONFIG.clientId[env];
+  var planIds = PAYPAL_CONFIG.plans[env];
+  var grid = document.querySelector('.plans-grid');
+
+  function slotFor(plan) { return document.getElementById('paypal-' + plan); }
+  function statusFor(plan) { return slotFor(plan).parentNode.querySelector('.plan-status'); }
+
+  function showStatus(plan, message) {
+    var el = statusFor(plan);
+    el.textContent = message;
+    el.hidden = false;
+  }
+  function clearStatus(plan) { statusFor(plan).hidden = true; }
+
+  function showAllStatus(message) {
+    Object.keys(planIds).forEach(function (plan) { showStatus(plan, message); });
+  }
+
+  // Placeholders still in place -> don't load the SDK; tell the visitor plainly.
+  var unconfigured = /YOUR_PAYPAL|_PLAN_ID/.test(clientId + JSON.stringify(planIds));
+  if (unconfigured) {
+    showAllStatus('Checkout is being set up. Please email us to get started.');
+    return;
+  }
+
+  function renderButtons() {
+    Object.keys(planIds).forEach(function (plan) {
+      paypal.Buttons({
+        style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe', height: 45, tagline: false },
+        createSubscription: function (data, actions) {
+          clearStatus(plan);
+          return actions.subscription.create({ plan_id: planIds[plan] });
+        },
+        onApprove: function (data) {
+          // Show a confirming state, then hand off to onboarding.
+          grid.classList.add('is-confirming');
+          slotFor(plan).innerHTML = '';
+          showStatus(plan, 'Confirming your subscription…');
+          window.location.href = 'onboarding.html?sub=' + encodeURIComponent(data.subscriptionID) +
+            '&plan=' + encodeURIComponent(plan);
+        },
+        onCancel: function () {
+          showStatus(plan, 'No problem — checkout was cancelled and you have not been charged. You can try again any time.');
+        },
+        onError: function () {
+          showStatus(plan, 'Something went wrong with PayPal checkout. Please try again, or email us and we will help.');
+        }
+      }).render('#paypal-' + plan);
+    });
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) +
+    '&vault=true&intent=subscription&currency=USD';
+  s.onload = renderButtons;
+  s.onerror = function () {
+    showAllStatus('We could not load PayPal checkout. Please refresh, or email us to get started.');
+  };
+  document.head.appendChild(s);
+})();
+</script>
 
 <!-- Lucide icons (line-style, monochrome) -->
 <script src="https://unpkg.com/lucide@latest"></script>

@@ -607,6 +607,24 @@ p {
   margin-top: var(--space-2);
 }
 
+/* PayPal subscription button container: full card width, stable height */
+.paypal-slot {
+  margin-top: var(--space-2);
+  width: 100%;
+  min-height: 45px;
+}
+
+.plan-status {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.plans-grid.is-confirming .paypal-slot {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
 .pricing-preview-link {
   display: block;
   text-align: center;
