@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initFooterYear();
   initPortfolioFilters();
   initWorkCarousel();
+  initPortfolioSets();
 });
 
 // ---- Portfolio: sticky section chips ---------------------------------------
@@ -592,4 +593,34 @@ function initWorkCarousel() {
     lastLoop = width;
     glideUntil = 0;
   });
+}
+
+// ---- Portfolio: listing image set arrows -------------------------------
+
+function initPortfolioSets() {
+  document.querySelectorAll('.portfolio-sets').forEach(initPortfolioSet);
+}
+
+function initPortfolioSet(strip) {
+  var prev = strip.parentNode.querySelector('.portfolio-sets-prev');
+  var next = strip.parentNode.querySelector('.portfolio-sets-next');
+
+  function step(direction) {
+    var sets = strip.children;
+    var width = sets[1].offsetLeft - sets[0].offsetLeft;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.scrollBy({ left: direction * width, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  // Grey out the arrow that has nowhere left to go
+  function update() {
+    prev.disabled = strip.scrollLeft <= 1;
+    next.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1;
+  }
+
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  strip.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
