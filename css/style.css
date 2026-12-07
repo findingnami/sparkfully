@@ -12,7 +12,7 @@
   --color-invert-bg: #1A1A1A;
   --color-invert-text: #FFFFFF;
 
-  --max-width: 1160px;
+  --max-width: 1320px;
   --radius: 6px;
 
   --space-1: 0.5rem;
@@ -117,6 +117,10 @@ select:focus-visible,
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--space-3);
+}
+
+.container-full {
+  max-width: none;
 }
 
 .section {
