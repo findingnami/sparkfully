@@ -1357,6 +1357,105 @@ body:has(.portfolio-filters-bar.is-stuck) .site-header {
   height: auto;
 }
 
+/* ---- Brand Story: laid out like Amazon's "From the brand" module -------- */
+
+/* Fixed 1464×625 background with 362×453 cards sliding over it */
+.brand-story {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.brand-story-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand-story-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.4%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.4%;
+  scrollbar-width: none;
+}
+
+.brand-story-track::-webkit-scrollbar {
+  display: none;
+}
+
+.brand-story-track:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Lead-in space keeps the background headline visible before scrolling */
+.brand-story-track::before {
+  content: "";
+  flex: 0 0 43%;
+  scroll-snap-align: start;
+}
+
+.brand-story-track::after {
+  content: "";
+  flex: 0 0 0.1%;
+}
+
+.brand-story-track li {
+  flex: 0 0 24.73%;
+  scroll-snap-align: start;
+}
+
+.brand-story-track img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3.5% / 2.8%; /* trims the pale corners baked into the art */
+}
+
+.brand-story .work-btn {
+  position: absolute;
+  top: calc(50% - 24px);
+  border: 0;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.brand-story .portfolio-sets-prev { left: 12px; }
+.brand-story .portfolio-sets-next { right: 12px; }
+
+.brand-story .work-btn:disabled {
+  display: none;
+}
+
+/* Phones: cards would be unreadably small, so they sit below the banner */
+@media (max-width: 700px) {
+  .brand-story-track {
+    position: static;
+    gap: 12px;
+    margin-top: 12px;
+    scroll-padding-inline: 0;
+  }
+
+  .brand-story-track::before,
+  .brand-story-track::after {
+    display: none;
+  }
+
+  .brand-story-track li {
+    flex-basis: 68%;
+  }
+
+  .brand-story .work-btn {
+    top: auto;
+    bottom: 25%;
+  }
+}
+
 /* ---- Captions ----------------------------------------------------------- */
 
 .portfolio-caption {

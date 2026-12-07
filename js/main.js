@@ -598,7 +598,7 @@ function initWorkCarousel() {
 // ---- Portfolio: listing image set arrows -------------------------------
 
 function initPortfolioSets() {
-  document.querySelectorAll('.portfolio-sets').forEach(initPortfolioSet);
+  document.querySelectorAll('.portfolio-sets, .brand-story-track').forEach(initPortfolioSet);
 }
 
 function initPortfolioSet(strip) {
