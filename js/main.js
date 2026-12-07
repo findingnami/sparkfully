@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initOnboardingForm();
   initFooterYear();
   initPortfolioFilters();
+  initWorkCarousel();
 });
 
 // ---- Portfolio: sticky section chips ---------------------------------------
@@ -283,4 +284,312 @@ function initOnboardingForm() {
 
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+// ---- Homepage: selected work carousel ---------------------------------
+// The strip is a real scroll container, so swipe, trackpad and wheel work
+// natively. Auto-movement advances scrollLeft. For the loop, a hidden copy of
+// the cards sits on each side of the real set (which stays in the middle).
+
+function initWorkCarousel() {
+  var root = document.querySelector('.work-carousel');
+  if (!root) return;
+
+  var strip = root.querySelector('.work-strip');
+  var pauseBtn = root.querySelector('.work-pause');
+  var originals = Array.prototype.slice.call(strip.querySelectorAll('.work-card'));
+  var count = originals.length;
+  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = motionQuery.matches;
+  var SPEED = 45; // px per second
+
+  // Reduced motion gets a plain, finite strip: no copies, no movement
+  if (!reduce) {
+    var before = document.createDocumentFragment();
+    var after = document.createDocumentFragment();
+    [before, after].forEach(function (fragment) {
+      originals.forEach(function (card) {
+        var copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.tabIndex = -1;
+        fragment.appendChild(copy);
+      });
+    });
+    strip.insertBefore(before, originals[0]);
+    strip.appendChild(after);
+  }
+  pauseBtn.hidden = reduce;
+  motionQuery.addEventListener('change', function () { window.location.reload(); });
+
+  var cards = Array.prototype.slice.call(strip.querySelectorAll('.work-card'));
+
+  var pos = 0;          // our own sub-pixel position
+  var expected = 0;     // scrollLeft as the browser reported it after our write
+  var frame = null;
+  var lastTime = null;
+  var holdUntil = 0;
+  var glideUntil = 0;   // an arrow-driven smooth scroll is in progress
+  var glideTarget = 0;
+  var userPaused = false;
+  var hovering = false;
+  var focused = false;
+  var touching = false;
+  var dragging = false;
+  var lightboxOpen = false;
+  var onScreen = false;
+
+  function pad() { return parseFloat(getComputedStyle(strip).paddingLeft) || 0; }
+  function cardLeft(card) { return card.offsetLeft - pad(); }
+  function loopWidth() { return reduce ? 0 : originals[0].offsetLeft - cards[0].offsetLeft; }
+
+  function hold(ms) { holdUntil = Math.max(holdUntil, performance.now() + ms); }
+
+  function moveTo(x) {
+    strip.scrollLeft = x;
+    pos = x;
+    expected = strip.scrollLeft;
+  }
+
+  // Keep the position inside the middle copy; the jump is exactly one set
+  function wrap() {
+    var width = loopWidth();
+    if (!width) return;
+    var x = strip.scrollLeft;
+    var shift = x >= 2 * width ? -width : (x < width - 1 ? width : 0);
+    if (!shift) return;
+    moveTo(x + shift);
+    dragStartScroll += shift;
+  }
+
+  function tick(time) {
+    var delta = lastTime === null ? 0 : Math.min((time - lastTime) / 1000, 0.1);
+    lastTime = time;
+
+    // An arrow-driven scroll lasts until it arrives (with a safety timeout)
+    if (glideUntil && (Math.abs(strip.scrollLeft - glideTarget) <= 1 || performance.now() >= glideUntil)) {
+      glideUntil = 0;
+      pos = expected = strip.scrollLeft;
+    }
+
+    if (!glideUntil) {
+      if (Math.abs(strip.scrollLeft - expected) > 1.5) {
+        // The visitor moved it
+        pos = expected = strip.scrollLeft;
+        hold(2500);
+      } else if (!reduce && !userPaused && !hovering && !focused && !touching &&
+                 !dragging && !lightboxOpen && time > holdUntil) {
+        pos += SPEED * delta;
+        strip.scrollLeft = pos;
+        expected = strip.scrollLeft;
+      }
+      wrap();
+    }
+    frame = window.requestAnimationFrame(tick);
+  }
+
+  // No work at all while the tab is hidden or the section is off screen
+  function updateLoop() {
+    var wanted = onScreen && !document.hidden;
+    if (wanted && frame === null) {
+      lastTime = null;
+      frame = window.requestAnimationFrame(tick);
+    } else if (!wanted && frame !== null) {
+      window.cancelAnimationFrame(frame);
+      frame = null;
+    }
+  }
+
+  new IntersectionObserver(function (entries) {
+    onScreen = entries[entries.length - 1].isIntersecting;
+    updateLoop();
+  }).observe(strip);
+  document.addEventListener('visibilitychange', updateLoop);
+
+  // ---- Arrows: one card at a time
+  function step(direction) {
+    var gliding = performance.now() < glideUntil;
+    var from = gliding ? glideTarget : strip.scrollLeft;
+    var width = loopWidth();
+    if (width) {
+      var shift = from >= 2 * width ? -width : (from < width - 1 ? width : 0);
+      if (shift) {
+        moveTo(strip.scrollLeft + shift);
+        from += shift;
+      }
+    }
+
+    var index = 0;
+    cards.forEach(function (card, i) {
+      if (Math.abs(cardLeft(card) - from) < Math.abs(cardLeft(cards[index]) - from)) index = i;
+    });
+    var next = Math.max(0, Math.min(cards.length - 1, index + direction));
+    // Mid-card (after drifting), "previous" first returns to this card's start
+    if (direction < 0 && from - cardLeft(cards[index]) > 2) next = index;
+    if (direction > 0 && cardLeft(cards[index]) - from > 2) next = index;
+
+    glideTarget = cardLeft(cards[next]);
+    glideUntil = performance.now() + (reduce ? 0 : 2000);
+    hold(4000);
+    strip.scrollTo({ left: glideTarget, behavior: reduce ? 'auto' : 'smooth' });
+    if (reduce) pos = expected = strip.scrollLeft;
+  }
+
+  root.querySelector('.work-prev').addEventListener('click', function () { step(-1); });
+  root.querySelector('.work-next').addEventListener('click', function () { step(1); });
+
+  strip.addEventListener('keydown', function (event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  pauseBtn.addEventListener('click', function () {
+    userPaused = !userPaused;
+    // An explicit "play" should not wait out an earlier hold
+    if (!userPaused) holdUntil = 0;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Play movement' : 'Pause movement');
+    pauseBtn.querySelector('path').setAttribute('d', userPaused ? 'M7 5l12 7-12 7z' : 'M9 5v14M15 5v14');
+  });
+
+  // ---- Pause on hover, keyboard focus and touch
+  strip.addEventListener('pointerenter', function (event) {
+    if (event.pointerType === 'mouse') hovering = true;
+  });
+  strip.addEventListener('pointerleave', function (event) {
+    if (event.pointerType !== 'mouse') return;
+    hovering = false;
+    hold(800);
+  });
+  strip.addEventListener('focusin', function (event) {
+    if (!event.target.matches(':focus-visible')) return;
+    focused = true;
+    if (event.target !== strip) moveTo(cardLeft(event.target));
+  });
+  strip.addEventListener('focusout', function (event) {
+    if (!strip.contains(event.relatedTarget)) focused = false;
+  });
+  strip.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (type) {
+    strip.addEventListener(type, function (event) {
+      touching = event.touches.length > 0;
+      hold(2500);
+    }, { passive: true });
+  });
+
+  // ---- Mouse drag
+  var pointerDown = false;
+  var dragStartX = 0;
+  var dragStartScroll = 0;
+
+  // Stops text selection, and keeps a mouse click from focusing a hidden copy
+  strip.addEventListener('mousedown', function (event) { event.preventDefault(); });
+
+  strip.addEventListener('pointerdown', function (event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointerDown = true;
+    dragging = false;
+    glideUntil = 0;
+    dragStartX = event.clientX;
+    dragStartScroll = strip.scrollLeft;
+  });
+  window.addEventListener('pointermove', function (event) {
+    if (!pointerDown) return;
+    var distance = event.clientX - dragStartX;
+    if (!dragging && Math.abs(distance) > 6) {
+      dragging = true;
+      strip.classList.add('is-dragging');
+    }
+    if (dragging) moveTo(dragStartScroll - distance);
+  });
+
+  var suppressClick = false;
+  function endDrag() {
+    if (!pointerDown) return;
+    pointerDown = false;
+    if (!dragging) return;
+    dragging = false;
+    strip.classList.remove('is-dragging');
+    hold(2500);
+    // The click that follows a drag arrives before this timeout
+    suppressClick = true;
+    window.setTimeout(function () { suppressClick = false; }, 0);
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // ---- Lightbox
+  var lightbox = root.querySelector('.work-lightbox');
+  var lightboxImg = lightbox.querySelector('.work-lb-img');
+  var current = 0;
+  var opener = null;
+
+  // Largest file listed in the card's markup, in the format the browser chose
+  function largest(img) {
+    var list = /\.webp$/.test(img.currentSrc)
+      ? img.parentNode.querySelector('source').getAttribute('srcset')
+      : img.getAttribute('srcset');
+    return list.split(',').pop().trim().split(' ')[0];
+  }
+
+  function show(index) {
+    current = (index + count) % count;
+    var img = originals[current].querySelector('img');
+    lightboxImg.src = largest(img);
+    lightboxImg.alt = img.alt;
+  }
+
+  cards.forEach(function (card, i) {
+    card.addEventListener('click', function () {
+      if (suppressClick) return;
+      opener = originals[i % count];
+      lightboxOpen = true;
+      show(i % count);
+      document.body.classList.add('work-lb-open');
+      lightbox.showModal();
+    });
+  });
+
+  lightbox.addEventListener('close', function () {
+    lightboxOpen = false;
+    hovering = false;
+    hold(800);
+    document.body.classList.remove('work-lb-open');
+    if (opener) {
+      var x = strip.scrollLeft;
+      opener.focus({ preventScroll: true });
+      // Keyboard users get the focused card brought back into view
+      if (!opener.matches(':focus-visible')) moveTo(x);
+    }
+  });
+
+  lightbox.querySelector('.work-lb-close').addEventListener('click', function () { lightbox.close(); });
+  lightbox.querySelector('.work-lb-prev').addEventListener('click', function () { show(current - 1); });
+  lightbox.querySelector('.work-lb-next').addEventListener('click', function () { show(current + 1); });
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowRight') show(current + 1);
+    else if (event.key === 'ArrowLeft') show(current - 1);
+    else if (event.key === 'Tab') {
+      var buttons = Array.prototype.slice.call(lightbox.querySelectorAll('button'));
+      var at = buttons.indexOf(document.activeElement);
+      event.preventDefault();
+      buttons[(at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+    }
+  });
+
+  // Start on the real set, and hold the same place when the width changes
+  var lastWidth = window.innerWidth;
+  var lastLoop = loopWidth();
+  moveTo(lastLoop);
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    var width = loopWidth();
+    if (width && lastLoop) moveTo(width + (pos - lastLoop) * width / lastLoop);
+    lastLoop = width;
+    glideUntil = 0;
+  });
 }

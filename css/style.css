@@ -1604,3 +1604,172 @@ body:has(.portfolio-filters-bar.is-stuck) .site-header {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--color-border);
 }
+
+/* ---- Homepage: selected work carousel --------------------------------- */
+
+.work-carousel {
+  --work-height: 380px;
+  /* room inside the scroller so card shadows and focus rings aren't clipped */
+  --work-bleed: var(--space-3);
+  padding-block: var(--space-5) 4.5rem;
+}
+
+.work-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.work-all {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.work-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+html:not(.js) .work-buttons {
+  display: none;
+}
+
+.work-btn,
+.work-lb-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.work-btn {
+  border: 1.5px solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.work-btn[hidden] {
+  display: none;
+}
+
+.work-btn-filled {
+  background: var(--color-invert-bg);
+  color: var(--color-invert-text);
+}
+
+.work-strip {
+  --work-pad: max(var(--space-3), calc((100% - var(--max-width)) / 2 + var(--space-3)));
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: calc(36px - var(--work-bleed));
+  margin-bottom: calc(-1 * var(--work-bleed));
+  padding: var(--work-bleed) var(--work-pad);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+}
+
+.work-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.work-strip:focus-visible {
+  outline-offset: -3px;
+}
+
+.work-strip.is-dragging {
+  cursor: grabbing;
+}
+
+.work-card {
+  flex: none;
+  height: var(--work-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-border);
+  box-shadow: 0 6px 20px rgba(26, 26, 26, 0.08);
+  cursor: inherit;
+  user-select: none;
+}
+
+.work-card picture,
+.work-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.work-card img {
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.work-lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 5rem 5rem;
+  border: 0;
+  background: rgba(10, 10, 12, 0.92);
+}
+
+.work-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-lightbox::backdrop {
+  background: transparent;
+}
+
+.work-lb-img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: var(--radius);
+}
+
+.work-lb-btn {
+  position: absolute;
+  border: 1.5px solid #fff;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+}
+
+.work-lb-btn:focus-visible {
+  outline-color: #fff;
+}
+
+.work-lb-close { top: 16px; right: 16px; }
+.work-lb-prev { left: 16px; top: calc(50% - 24px); }
+.work-lb-next { right: 16px; top: calc(50% - 24px); }
+
+body.work-lb-open {
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .work-carousel { --work-height: 300px; }
+}
+
+@media (max-width: 700px) {
+  .work-carousel { --work-height: 220px; }
+  .work-lightbox { padding: 5rem 0; }
+  .work-lb-prev,
+  .work-lb-next { top: auto; bottom: 16px; }
+}
