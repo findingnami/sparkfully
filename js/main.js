@@ -618,6 +618,16 @@ function initPortfolioSet(strip) {
     next.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1;
   }
 
+  // Fade slides out as they leave the strip and back in as they arrive
+  if ('IntersectionObserver' in window) {
+    var fader = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-faded', entry.intersectionRatio < 0.6);
+      });
+    }, { root: strip, threshold: 0.6 });
+    Array.prototype.forEach.call(strip.children, function (slide) { fader.observe(slide); });
+  }
+
   prev.addEventListener('click', function () { step(-1); });
   next.addEventListener('click', function () { step(1); });
   strip.addEventListener('scroll', update, { passive: true });

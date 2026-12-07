@@ -1210,32 +1210,6 @@ body:has(.portfolio-filters-bar.is-stuck) .site-header {
   font-size: 1.0625rem;
 }
 
-/* ---- Spec list ------------------------------------------------------ */
-
-.portfolio-specs {
-  margin: var(--space-4) 0 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.portfolio-specs dt {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.portfolio-specs dd {
-  margin: 0.125rem 0 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
 /* ---- Bordered grids (same treatment as .services-grid) ------------------ */
 
 .portfolio-grid {
@@ -1850,4 +1824,25 @@ body.work-lb-open {
   .work-lightbox { padding: 5rem 0; }
   .work-lb-prev,
   .work-lb-next { top: auto; bottom: 16px; }
+}
+
+/* ---- Portfolio sliders: slides fade in and out as they scroll ----------- */
+
+.portfolio-sets > *,
+.brand-story-track li {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Added by js/main.js to slides that are mostly out of view */
+.portfolio-sets > .is-faded,
+.brand-story-track li.is-faded {
+  opacity: 0.25;
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-sets > *,
+  .brand-story-track li {
+    transition: none;
+  }
 }
