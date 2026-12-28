@@ -152,7 +152,7 @@ function initMobileNav() {
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  nav.querySelectorAll('a').forEach(function (link) {
+  document.querySelectorAll('.nav-logo, .nav-primary a').forEach(function (link) {
     link.addEventListener('click', function () {
       nav.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');

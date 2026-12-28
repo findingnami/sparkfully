@@ -830,6 +830,51 @@ table.credit-table {
   color: var(--color-muted);
 }
 
+/* ---- One-page homepage: pricing section and anchor targets ------------- */
+
+/* Keep jump targets clear of the sticky header (height set by
+   --portfolio-header-h, further down: 83px, 73px at ≤700px). */
+#services,
+#pricing,
+#plans,
+#faq,
+#main {
+  scroll-margin-top: var(--portfolio-header-h);
+}
+
+/* Targets take focus after a jump; they are not controls, so no ring */
+#services:focus,
+#pricing:focus,
+#plans:focus,
+#faq:focus,
+#main:focus {
+  outline: none;
+}
+
+#plans {
+  display: flow-root;
+}
+
+.pricing-block {
+  margin-top: var(--space-7);
+}
+
+.pricing-cta {
+  padding-block: var(--space-7) 0;
+}
+
+.pricing-cta h3 {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+}
+
+.pricing-cta p {
+  margin-bottom: 0;
+}
+
 /* ---- Onboarding form --------------------------------------------------- */
 
 .onboarding-form {
