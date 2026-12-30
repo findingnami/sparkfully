@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sparkfully — global stylesheet
+   Sparkfully: global stylesheet
    Black / white / grayscale only. Inter, varying weight only.
    ========================================================================== */
 
@@ -1019,7 +1019,7 @@ table.credit-table {
 
 /* Only animate when JS has confirmed it can run (html.js, set synchronously
    in <head>) and reveal the elements again (html.js .reveal.is-visible).
-   Without JS, .reveal elements are plain, fully visible content — the
+   Without JS, .reveal elements are plain, fully visible content: the
    animation is a progressive enhancement, never a requirement to see copy. */
 html.js .reveal {
   opacity: 0;

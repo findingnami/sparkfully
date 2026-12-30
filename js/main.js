@@ -1,4 +1,4 @@
-// Sparkfully — shared site behavior (no dependencies)
+// Sparkfully: shared site behavior (no dependencies)
 
 document.addEventListener('DOMContentLoaded', function () {
   initLucideIcons();
@@ -269,7 +269,7 @@ function initOnboardingForm() {
       return;
     }
 
-    // Placeholder action URL — real submission will only work once the
+    // Placeholder action URL: real submission will only work once the
     // action attribute is replaced with a live Zoho Form endpoint. Until
     // then, prevent default and show a friendly success state instead of
     // a broken network request.
