@@ -1600,22 +1600,6 @@ body:has(.portfolio-filters-bar.is-stuck) .site-header {
   }
 }
 
-@media (max-width: 520px) {
-  /* 3×3 cells get small on phones: keep only the icon + main label */
-  .portfolio-grid--3x3 .portfolio-cell-sub {
-    display: none;
-  }
-
-  .portfolio-grid--3x3 .portfolio-cell-label {
-    font-size: 0.6875rem;
-  }
-
-  .portfolio-grid--3x3 .portfolio-cell--placeholder svg {
-    width: 18px;
-    height: 18px;
-  }
-}
-
 /* ---- Footer legal links ---------------------------------------------- */
 
 .footer-legal {
