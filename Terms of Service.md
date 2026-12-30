@@ -177,12 +177,12 @@ Sparkfully aims to deliver projects within the following standard production tar
 
 | Service | Standard Target |
 | ----- | ----- |
-| Listing Images | 5–7 business days |
-| Basic A+ Content | 5–7 business days |
-| Premium A+ Content | 5–7 business days |
-| Brand Story | 3–5 business days |
-| Storefront | 3–5 business days |
-| Optimized Copy | 2–3 business days |
+| Listing Images | 2 to 5 business days |
+| Basic A+ Content | 2 to 5 business days |
+| Premium A+ Content | 2 to 5 business days |
+| Brand Story | 2 to 5 business days |
+| Storefront | 2 to 5 business days |
+| Optimized Copy | 2 to 5 business days |
 
 These timelines assume standard project complexity, complete materials, and clearly defined requirements.
 
